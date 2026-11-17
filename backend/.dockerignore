@@ -1,4 +1,6 @@
-target/
+
+target/*
+!target/momocircle-backend-0.1.0.jar
 .git/
 .gitignore
 .env
@@ -6,3 +8,4 @@ target/
 !.env.example
 *.log
 .DS_Store
+
