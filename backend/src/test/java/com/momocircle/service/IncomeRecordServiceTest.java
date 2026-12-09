@@ -65,16 +65,14 @@ class IncomeRecordServiceTest {
     @Test
     void weeklySummaryBucketsIncomeByCalendarWeekAndFillsGapsWithZero() {
         // Two records eight weeks apart, landing in different buckets.
-        LocalDate today = LocalDate.of(2026, 9, 15); // a Tuesday
-        // We can't control LocalDate.now() without a clock abstraction in
-        // the service, so this test only asserts structural properties
-        // (bucket count, zero-filling, total correctness for whatever
-        // window the repository mock actually returns) rather than exact
-        // dates — a real clock-injection refactor would let us assert
-        // precise week boundaries, and is a reasonable follow-up.
+        LocalDate today = LocalDate.now();
+
         when(repository.findByUserIdAndReceivedDateBetweenOrderByReceivedDateAsc(
                 anyString(), any(LocalDate.class), any(LocalDate.class)))
-                .thenReturn(List.of(record("800.00", today), record("450.00", today.minusDays(1))));
+                .thenReturn(List.of(
+                        record("800.00", today),
+                        record("450.00", today.minusWeeks(7))
+                ));
 
         IncomeSummaryResponse summary = service.weeklySummary(user);
 

@@ -5,7 +5,7 @@
 
 [[redirects]]
   from = "/api/*"
-  to = "https://pula-backend-577524068618.europe-west2.run.app/api/:splat"
+  to = "https://pula-backend-462687382076.europe-west2.run.app/api/:splat"
   status = 200
   force = true
 
